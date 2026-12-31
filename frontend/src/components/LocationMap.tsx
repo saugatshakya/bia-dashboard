@@ -12,7 +12,16 @@ interface LocationData {
 
 interface LocationMapProps {
   locations: LocationData[]
+  onSelectLocation?: (location: string) => void
 }
+
+const compactCurrency = (value: number) =>
+  new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    notation: 'compact',
+    maximumFractionDigits: 1,
+  }).format(value)
 
 // Custom marker with revenue color badge
 const createCustomIcon = (revenue: number, maxRevenue: number) => {
@@ -41,7 +50,7 @@ const createCustomIcon = (revenue: number, maxRevenue: number) => {
           box-shadow: 0 2px 8px rgba(0,0,0,0.3);
           white-space: nowrap;
         ">
-          $${revenue.toFixed(0)}K
+          ${compactCurrency(revenue)}
         </div>
         <div style="
           width: 0;
@@ -73,7 +82,7 @@ const FitBoundsComponent: React.FC<{ locations: LocationData[] }> = ({ locations
   return null
 }
 
-export const LocationMap: React.FC<LocationMapProps> = ({ locations }) => {
+export const LocationMap: React.FC<LocationMapProps> = ({ locations, onSelectLocation }) => {
   // Calculate map center (will be overridden by FitBounds)
   const center: L.LatLngExpression = locations.length > 0
     ? [
@@ -103,6 +112,9 @@ export const LocationMap: React.FC<LocationMapProps> = ({ locations }) => {
           key={`loc-${idx}`}
           position={[location.latitude, location.longitude]}
           icon={createCustomIcon(location.revenue, maxRevenue)}
+          eventHandlers={{
+            click: () => onSelectLocation?.(location.location),
+          }}
         >
           <Popup>
             <div style={{ fontSize: '12px', fontWeight: '500', minWidth: '180px' }}>
@@ -110,7 +122,7 @@ export const LocationMap: React.FC<LocationMapProps> = ({ locations }) => {
                 <strong style={{ fontSize: '13px', color: '#111' }}>{location.location}</strong>
               </div>
               <div style={{ color: '#555', marginBottom: '4px' }}>
-                Revenue: <span style={{ fontWeight: '600', color: '#333' }}>${location.revenue.toFixed(0)}K</span>
+                Revenue: <span style={{ fontWeight: '600', color: '#333' }}>{compactCurrency(location.revenue)}</span>
               </div>
               <div style={{ fontSize: '10px', color: '#888' }}>
                 Coordinates: {location.latitude.toFixed(4)}, {location.longitude.toFixed(4)}
