@@ -9,6 +9,10 @@ A comprehensive Business Intelligence and Analysis (BIA) platform for monitoring
 
 ---
 
+> **About this repository:** a continuation of the course project [KHH-AKA-Lucifer/BIA](https://github.com/KHH-AKA-Lucifer/BIA), built with [Kaung Hein Htet](https://github.com/KHH-AKA-Lucifer). It keeps the full commit history of both contributors and merges the `feature/update_v2` branch, which adds the BI assistant and the predictive models. The original `main` stays focused on the dashboard.
+
+---
+
 ## 📋 Table of Contents
 
 - [Overview](#overview)
@@ -87,6 +91,11 @@ A real-time dashboard that provides:
 - **One-click Reset**: Clear all filters instantly
 
 ---
+
+### BI Assistant
+- **Question routing**: rule-based routing sends each question to rankings, entity details, forecasts, risk or clustering
+- **LLM fallback**: questions the rules and models cannot answer go to an LLM (OpenAI, with Groq as fallback) together with the relevant dashboard data, with instructions not to invent figures
+- **Code**: `backend/app/services/assistant_service.py`, `llm_service.py`, `predictive_service.py` and `frontend/src/components/BIAssistant.tsx`
 
 ## 🛠️ Tech Stack
 
@@ -175,8 +184,8 @@ git --version        # Latest version
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/KHH-AKA-Lucifer/BIA.git
-cd BIA
+git clone https://github.com/saugatshakya/bia-dashboard.git
+cd bia-dashboard
 ```
 
 ### 2. Backend Setup

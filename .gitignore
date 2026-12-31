@@ -4,3 +4,6 @@
 *.txt
 assignment.md
 .run/
+node_modules/
+.venv/
+.env
